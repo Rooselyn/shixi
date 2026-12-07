@@ -1,0 +1,48 @@
+[paths]
+model = "models/Qwen3.5-4B"
+train_questions = "data/bird23-train-filtered/train.jsonl"
+train_databases = "data/bird23-train-filtered/train_databases"
+dev_questions = "data/bird-mini-dev-2026/mini_dev_sqlite.jsonl"
+dev_databases = "data/bird-mini-dev-2026/dev_databases"
+official_evaluator = "vendor/bird-mini-dev"
+artifacts = "artifacts"
+
+[model]
+revision = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+
+[split]
+seed = 202607
+sft = 1500
+grpo = 1500
+validation = 200
+minimum_validation_databases = 5
+
+[sqlite]
+timeout_seconds = 30.0
+training_timeout_seconds = 10.0
+preview_rows = 4
+
+[generation]
+draft_max_new_tokens = 1024
+revision_max_new_tokens = 1024
+max_prompt_tokens = 8192
+batch_size = 8
+temperature = 0.7
+top_p = 0.95
+
+[lora]
+r = 16
+alpha = 32
+dropout = 0.0
+target_modules = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+[training]
+sft_learning_rate = 0.0001
+dapo_learning_rate = 0.00001
+num_generations = 8
+epsilon = 0.2
+epsilon_high = 0.28
+overlong_buffer = 128
+max_group_attempts = 32
+temperature = 1.35
+keep_bonus = 0.1

@@ -1,0 +1,9 @@
+/.cache/
+/.conda/
+/.tmp/
+__pycache__/
+.pytest_cache/
+/artifacts/
+/data/
+/models/
+/校内验收.md
