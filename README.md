@@ -24,12 +24,13 @@ conda create --yes --name shixi python=3.11.15 pip
 conda activate shixi
 python -m pip install uv==0.11.21
 uv pip install --torch-backend=cu129 -r requirements-cu129.lock.txt
+export LD_LIBRARY_PATH="$CONDA_PREFIX/lib/python3.11/site-packages/nvidia/nvjitlink/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 python -m pip check
 nvidia-smi
 CUDA_VISIBLE_DEVICES=0 python code check-env --require-vllm
 ```
 
-锁定环境使用 Python 3.11.15、PyTorch 2.10.0+cu129、Transformers 5.9.0、PEFT 0.19.1、TRL 1.8.0 和 vLLM 0.19.1 的 CUDA 12.9 构建。CUDA 12.9 可以在支持 CUDA 13.0 的 NVIDIA 驱动上运行。推理和训练使用 BF16。[NVIDIA CUDA 版本兼容性](https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html)
+锁定环境使用 Python 3.11.15、PyTorch 2.10.0+cu129、Transformers 5.9.0、PEFT 0.19.1、TRL 1.8.0 和 vLLM 0.19.1 的 CUDA 12.9 构建。CUDA 12.9 可以在支持 CUDA 13.0 的 NVIDIA 驱动上运行。推理和训练使用 BF16。每个终端激活环境后，将随环境安装的 CUDA 12.9 `nvJitLink` 放在动态库搜索路径首位。[NVIDIA CUDA 版本兼容性](https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html)
 
 模型原始许可证为 Apache-2.0。BIRD 数据使用 CC BY-SA 4.0，来自 BIRD Team，发布包按原始内容分卷，无重新标注。各资产的来源、版本和 SHA-256 见 [sources.json](assets/sources.json) 和 [release-sha256.txt](assets/release-sha256.txt)。[Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) · [BIRD Filtered Train](https://huggingface.co/datasets/birdsql/bird23-train-filtered) · [BIRD Mini-Dev](https://huggingface.co/datasets/birdsql/bird_mini_dev) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [BIRD 官方 EX](https://github.com/bird-bench/mini_dev/tree/1c49a375e76c471e218564da3f4617513d33e371/evaluation)
 
@@ -69,6 +70,7 @@ CUDA_VISIBLE_DEVICES=0 python code sft --epochs 2 --batch-size 1 --accumulation 
 
 ```bash
 conda activate shixi
+export LD_LIBRARY_PATH="$CONDA_PREFIX/lib/python3.11/site-packages/nvidia/nvjitlink/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 mkdir -p .tmp .cache
 export TMPDIR="$PWD/.tmp" XDG_CACHE_HOME="$PWD/.cache" HF_HOME="$PWD/.cache/huggingface"
 export VLLM_CACHE_ROOT="$PWD/.cache/vllm" TRITON_CACHE_DIR="$PWD/.cache/triton"
