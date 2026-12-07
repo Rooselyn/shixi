@@ -1,0 +1,11 @@
+8e94c44858627e1591abe0ee568c29d62871e94a1f162ac5c131af2f22b33d72  shixi-data.tar.zst.part-000
+d44646a8c049976b5c339ffb43cfeb12bf8fe05ec9696379970cbeba7943a8f2  shixi-data.tar.zst.part-001
+b614b71768e8a469f9c27af311b87e936eea712eee183cf3628c95cc7ac3f340  shixi-data.tar.zst.part-002
+3e464ae0d4a49f11b1a9e5bd783cc24311f956c4104c64090a5d157afd4e6feb  shixi-data.tar.zst.part-003
+37f2f7a12c0d819bdb9d949a8c8c0b7aa9b984ad746106f1dd2d1cb448246a96  shixi-data.tar.zst.part-004
+6bc85beb678e5c0e62f824dabeb13c1a0a8ec764850858b6fd37b6e183340644  shixi-data.tar.zst.part-005
+7dd1d400876fbbb6a225dbd832ca471ff3f79c17a42a15a8b930cbcbe826d60f  shixi-models.tar.zst.part-000
+c5984b4df96275cd564373a43d14f04c9eac154cdecc2a038a3fa38fd4e63ddb  shixi-models.tar.zst.part-001
+9b964ba1273b6297d91b958ea1d37d6350cb14b7332a21a2b131cf8f72ef56f2  shixi-models.tar.zst.part-002
+fdfb0b7fac8e5835d49b0159e6e5369858114c5a18c4f77737ae2151085d1fdf  shixi-models.tar.zst.part-003
+e77cef6ad9ca488a57f7fd600a63b6b2517ce1482bb777ed57d381888b40d28a  shixi-models.tar.zst.part-004
