@@ -4,7 +4,7 @@
 
 ## AutoDL 安装
 
-在 AutoDL 的 Linux x86_64 数据盘上操作。以下示例用 `/root/autodl-tmp`。模型和数据的 GitHub Release 分卷下载约 17 GiB，展开后约 41 GiB。建议数据盘留约 100 GiB，用于分卷、环境、参考结果和检查点（checkpoint）。
+在 AutoDL 的 Linux x86_64 数据盘上操作，选用 glibc 2.31 或更高的镜像。以下示例用 `/root/autodl-tmp`。模型和数据的 GitHub Release 分卷下载约 16.2 GiB，展开后约 40.3 GiB。建议数据盘留约 100 GiB，用于分卷、环境、参考结果和检查点（checkpoint）。
 
 ```bash
 cd /root/autodl-tmp
