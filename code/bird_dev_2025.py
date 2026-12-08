@@ -5,12 +5,12 @@ from multiprocessing import get_context
 from pathlib import Path
 from time import monotonic
 
-from .common import BIRD_DEV_DATABASES, LEGACY_DEV_DATABASES, read_jsonl, sha256_file, write_json, write_jsonl
-from .database import QueryResult, database_path, matches_reference, read_reference, run_query
-from .evaluate import evaluation_metrics, official_ex, ratio
-from .opd_teacher import opd_teacher_settings
-from .prompts import DRAFT_SYSTEM, REVISION_SYSTEM, draft_messages, draft_sql, revision_messages
-from .scoring import score_revision
+from common import BIRD_DEV_DATABASES, LEGACY_DEV_DATABASES, read_jsonl, sha256_file, write_json, write_jsonl
+from database import QueryResult, database_path, matches_reference, read_reference, run_query
+from evaluate import evaluation_metrics, official_ex, ratio
+from opd_teacher import opd_teacher_settings
+from prompts import DRAFT_SYSTEM, REVISION_SYSTEM, draft_messages, draft_sql, revision_messages
+from scoring import score_revision
 
 
 NAME = "bird-dev-2025-11-06"
@@ -77,7 +77,7 @@ def evaluate_bird_dev_2025(project, output, dapo_adapter, opd_adapter, shard, *,
                                    "algorithm": opd_algorithm, "metadata_sha256": teacher["teacher_sha256"]}
     adapters = {}
     if dapo_adapter is not None:
-        adapters["dapo-binary-coverage"] = Path(dapo_adapter)
+        adapters["dapo"] = Path(dapo_adapter)
     adapters[opd_name] = Path(opd_adapter)
     contract["adapter_sha256"] = {}
     total = project.config["split"]["grpo"]
@@ -92,7 +92,7 @@ def evaluate_bird_dev_2025(project, output, dapo_adapter, opd_adapter, shard, *,
         metrics = json.loads((training_run / "metrics.json").read_text())
         run = json.loads((training_run / "run_config.json").read_text())
         complete = metrics.get("status") == "completed" and metrics.get("effective_update")
-        if name == "dapo-binary-coverage":
+        if name == "dapo":
             complete = (
                 complete and metrics.get("coverage_complete") and metrics.get("coverage_target") == total
                 and metrics.get("attempted_unique_samples") == total
@@ -238,7 +238,7 @@ def run_shard(project, baseline, output, adapters, contract, shard, rows, frozen
     from vllm.inputs import TokensPrompt
     from vllm.lora.request import LoRARequest
 
-    from .inference import load_schemas, load_tokenizer, render_prompt
+    from inference import load_schemas, load_tokenizer, render_prompt
 
     directory = output / "shards" / str(shard)
     config_path = directory / "run_config.json"

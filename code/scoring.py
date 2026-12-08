@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
-from .database import matches_reference, run_query
-from .prompts import revision_action
+from database import matches_reference, run_query
+from prompts import revision_action
 
 
 @dataclass

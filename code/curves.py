@@ -3,7 +3,7 @@ import io
 import json
 from pathlib import Path
 
-from .common import write_text
+from common import write_text
 
 
 def export_training_curves(run_dir):

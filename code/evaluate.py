@@ -8,11 +8,11 @@ from functools import lru_cache
 from pathlib import Path
 from unittest.mock import patch
 
-from .common import read_jsonl, sha256_file, write_json, write_jsonl
-from .database import connect_read_only, database_path, matches_reference, read_reference, run_query
-from .prepare import reference_path
-from .prompts import REVISION_SYSTEM, revision_messages
-from .scoring import score_revision
+from common import read_jsonl, sha256_file, write_json, write_jsonl
+from database import connect_read_only, database_path, matches_reference, read_reference, run_query
+from prepare import reference_path
+from prompts import REVISION_SYSTEM, revision_messages
+from scoring import score_revision
 
 
 @lru_cache(maxsize=1)
@@ -40,7 +40,7 @@ def official_ex(project, db, candidate, reference, index):
 
 
 def compare_official_cases(project, split, records, rows):
-    root = project.database_root(split)
+    root = project.path("train_databases")
     for index, (record, row) in enumerate(zip(records, rows, strict=True)):
         if record["sample_id"] != row["sample_id"]:
             raise ValueError("Evaluation sample IDs do not match the pinned split")
@@ -54,7 +54,7 @@ def compare_official_cases(project, split, records, rows):
 
 def check_cpu(project, limit):
     timeout = project.config["sqlite"]["timeout_seconds"]
-    root = project.database_root("validation")
+    root = project.path("train_databases")
     rows = read_jsonl(project.split("validation"))[:limit]
     records = []
     for index, row in enumerate(rows):
@@ -138,25 +138,25 @@ def evaluation_metrics(records):
 
 def evaluate(project, split, variant, output, *, adapter, limit, batch_size, compare_official,
              batch_token_budget=None, group_by_length=False):
-    from .inference import load_drafts, reference_rows, sampling_options
+    from inference import load_drafts, reference_rows, sampling_options
 
     started = time.monotonic()
     rows = read_jsonl(project.split(split))[:limit]
-    if not rows or (split == "final" and len(rows) != 500):
-        raise ValueError("Final evaluation requires exactly 500 samples; evaluation requires a nonempty split")
+    if not rows:
+        raise ValueError("Evaluation requires a nonempty validation split")
     drafts = load_drafts(project, split)
     missing = [row["sample_id"] for row in rows if row["sample_id"] not in drafts]
     if missing:
         raise ValueError(f"{len(missing)} missing or outdated frozen drafts; run drafts --split {split} (first {missing[0]})")
     settings = project.config["generation"]
-    root = project.database_root(split)
+    root = project.path("train_databases")
     is_revision = variant != "draft"
     sampling = sampling_options(project)
     seed = project.config["split"]["seed"]
     if is_revision:
         import torch
 
-        from .inference import generate, load_model, load_schemas, load_tokenizer, render_prompt
+        from inference import generate, load_model, load_schemas, load_tokenizer, render_prompt
 
         schemas = load_schemas(project)
         tokenizer = load_tokenizer(project)
@@ -187,7 +187,7 @@ def evaluate(project, split, variant, output, *, adapter, limit, batch_size, com
             draft = drafts[sample_id]
             db = database_path(root, row["db_id"])
             verdict = score_revision(
-                db, draft, revision["response"], lambda: reference_rows(project, split, row),
+                db, draft, revision["response"], lambda: reference_rows(project, row),
                 project.config["sqlite"]["timeout_seconds"],
                 truncated=revision["finish_reason"] == "length",
             )
@@ -213,7 +213,7 @@ def evaluate(project, split, variant, output, *, adapter, limit, batch_size, com
                 write_jsonl(Path(output) / "infrastructure_failure.jsonl", [record])
                 raise RuntimeError(f"SQLite infrastructure error on {sample_id}: {verdict.error}")
             records.append(record)
-        if compare_official or split == "final":
+        if compare_official:
             compare_official_cases(project, split, records[start:], batch)
         write_jsonl(Path(output) / "predictions.jsonl", records)
         print(f"{variant} {split}: {len(records)}/{len(rows)} scored", flush=True)
@@ -233,7 +233,7 @@ def evaluate(project, split, variant, output, *, adapter, limit, batch_size, com
         "sampling": sampling if is_revision else None, "sampling_seed": seed,
         "enable_thinking": False,
     }
-    if compare_official or split == "final":
+    if compare_official:
         disagreements = [row["sample_id"] for row in records if int(row["final_correct"]) != row["official_ex"]]
         metrics["official_execution_accuracy"] = ratio(sum(row["official_ex"] for row in records), len(records))
         metrics["official_disagreement_ids"] = disagreements

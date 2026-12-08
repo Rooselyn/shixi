@@ -6,10 +6,10 @@ import torch
 from peft import PeftModel
 from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration
 
-from .common import read_jsonl, sha256_file, write_json, write_jsonl
-from .database import QueryResult, database_path, matches_reference, read_reference, run_query, write_reference
-from .prepare import reference_path
-from .prompts import DRAFT_SYSTEM, draft_messages, draft_sql
+from common import read_jsonl, sha256_file, write_json, write_jsonl
+from database import QueryResult, database_path, matches_reference, read_reference, run_query
+from prepare import reference_path
+from prompts import DRAFT_SYSTEM, draft_messages, draft_sql
 
 
 def load_tokenizer(project):
@@ -108,20 +108,8 @@ def generate_batch(model, tokenizer, prompts, max_new_tokens, sampling):
     return responses
 
 
-def reference_rows(project, split, row):
-    path = reference_path(project, row["sample_id"])
-    if path.is_file():
-        return read_reference(path)
-    if split != "final":
-        raise FileNotFoundError(path)
-    result = run_query(
-        database_path(project.database_root(split), row["db_id"]), row["SQL"],
-        timeout=project.config["sqlite"]["timeout_seconds"], preview_rows=0,
-    )
-    if result.status != "ok":
-        raise RuntimeError(f"Gold SQL {row['sample_id']} failed: {result.status} {result.error}")
-    write_reference(path, result)
-    return result.rows
+def reference_rows(project, row):
+    return read_reference(reference_path(project, row["sample_id"]))
 
 
 def draft_dir(project, split):
@@ -185,7 +173,7 @@ def score_draft(project, split, row, response):
         result = QueryResult("truncated", 0.0, "Generation reached the token limit before EOS")
     else:
         sql = draft_sql(response["response"])
-        db = database_path(project.database_root(split), row["db_id"])
+        db = database_path(project.path("train_databases"), row["db_id"])
         sqlite_settings = project.config["sqlite"]
         result = run_query(
             db, sql, timeout=sqlite_settings["timeout_seconds"],
@@ -196,7 +184,7 @@ def score_draft(project, split, row, response):
     return {
         "sample_id": row["sample_id"], "db_id": row["db_id"], "sql": sql, **response,
         "feedback": result.feedback(), "execution_seconds": result.seconds,
-        "correct": result.status == "ok" and matches_reference(result, reference_rows(project, split, row)),
+        "correct": result.status == "ok" and matches_reference(result, reference_rows(project, row)),
     }
 
 

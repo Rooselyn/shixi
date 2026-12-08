@@ -1,8 +1,7 @@
 {
   "seed": 202607,
   "sources": {
-    "train_questions": "2ee64aa593e1adc59be7d5b9ce2395372a8ee27fdd94a3fb4d2fe09f3cd34bc8",
-    "dev_questions": "926af2a0d1b47e5d0d15a7aa8a34d4721007f4550a881555b6a89496b54a2606"
+    "train_questions": "2ee64aa593e1adc59be7d5b9ce2395372a8ee27fdd94a3fb4d2fe09f3cd34bc8"
   },
   "deduplicated_rows": 2,
   "deduplication": "same db_id and Unicode-normalized case-folded question",
@@ -166,23 +165,6 @@
         "language_corpus": 48,
         "law_episode": 45,
         "restaurant": 46
-      }
-    },
-    "final": {
-      "rows": 500,
-      "sha256": "770f8444e93f138af4de9a999b8dccfe147694879719b6f46ae7dc5e5509ea6a",
-      "db_distribution": {
-        "california_schools": 49,
-        "card_games": 69,
-        "codebase_community": 31,
-        "debit_card_specializing": 14,
-        "european_football_2": 31,
-        "financial": 46,
-        "formula_1": 55,
-        "student_club": 37,
-        "superhero": 50,
-        "thrombosis_prediction": 86,
-        "toxicology": 32
       }
     }
   }

@@ -6,12 +6,12 @@ from time import monotonic, time_ns
 import torch
 from transformers import AutoModelForImageTextToText, AutoTokenizer, Trainer, TrainingArguments
 
-from .common import read_jsonl, sha256_file, write_json, write_text
-from .inference import load_model, load_schemas, load_tokenizer, render_prompt
-from .opd_alignment import SharedByteTokenAlignment
-from .opd_teacher import opd_teacher_settings
-from .prompts import revision_action, revision_messages
-from .training import common_config, make_examples, prepare_output, run_training
+from common import read_jsonl, sha256_file, write_json, write_text
+from inference import load_model, load_schemas, load_tokenizer, render_prompt
+from opd_alignment import SharedByteTokenAlignment
+from opd_teacher import opd_teacher_settings
+from prompts import revision_action, revision_messages
+from training import common_config, make_examples, prepare_output, run_training
 
 
 def completion_mask(completion_ids, eos_ids):

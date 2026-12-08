@@ -14,10 +14,10 @@ from transformers import TrainerCallback
 from trl import GRPOTrainer
 from trl.trainer.utils import split_tensor_dict
 
-from .common import write_text
-from .database import database_path, read_reference
-from .prepare import reference_path
-from .scoring import score_revision
+from common import write_text
+from database import database_path, read_reference
+from prepare import reference_path
+from scoring import score_revision
 
 
 
@@ -111,7 +111,7 @@ class ExecutionRollouts:
             raise ValueError("DAPO overlong_buffer must be positive and below revision_max_new_tokens")
         self.cutoff = self.max_length - self.buffer
         self.timeout = project.config["sqlite"]["training_timeout_seconds"]
-        self.root = project.database_root("grpo")
+        self.root = project.path("train_databases")
         self.groups = Counter()
         self.attempted_samples = Counter()
         self.actions = Counter()

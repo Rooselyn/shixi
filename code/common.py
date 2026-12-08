@@ -29,9 +29,6 @@ class Project:
     def split(self, name):
         return self.path("artifacts") / "splits" / f"{name}.jsonl"
 
-    def database_root(self, split):
-        return self.path("dev_databases" if split == "final" else "train_databases")
-
 
 def read_jsonl(path):
     with Path(path).open(encoding="utf-8") as file:

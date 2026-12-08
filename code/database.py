@@ -8,7 +8,7 @@ from contextlib import closing
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .common import write_json
+from common import write_json
 
 
 ALLOWED_ACTIONS = {

@@ -127,12 +127,12 @@
     "revision": "1c49a375e76c471e218564da3f4617513d33e371",
     "files": [
       {
-        "path": "vendor/bird-mini-dev/evaluation_ex.py",
+        "path": "code/evaluation_ex.py",
         "sha256": "da1bbcd4530be83692d7c650c814ea9704bb710d0c953eb75d02ccb38233cf89",
         "bytes": 4779
       },
       {
-        "path": "vendor/bird-mini-dev/evaluation_utils.py",
+        "path": "code/evaluation_utils.py",
         "sha256": "f6943d249caac5aeaef9bce21d43dbf29dcef85a0c965a76df032a9542f308bf",
         "bytes": 4314
       }

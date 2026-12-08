@@ -2,9 +2,8 @@
 model = "models/Qwen3.5-4B"
 train_questions = "data/bird23-train-filtered/train.jsonl"
 train_databases = "data/bird23-train-filtered/train_databases"
-dev_questions = "data/bird-mini-dev-2026/mini_dev_sqlite.jsonl"
 dev_databases = "data/bird-dev-2025-11-06/dev_databases"
-official_evaluator = "vendor/bird-mini-dev"
+official_evaluator = "code"
 artifacts = "artifacts"
 
 [model]

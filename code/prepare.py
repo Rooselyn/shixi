@@ -6,8 +6,8 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from itertools import islice
 
-from .common import read_jsonl, sha256_file, write_json, write_jsonl
-from .database import database_path, run_query, schema_for, write_reference
+from common import read_jsonl, sha256_file, write_json, write_jsonl
+from database import database_path, run_query, schema_for, write_reference
 
 
 def normalized_question(question):
@@ -89,25 +89,17 @@ def verify_retained_splits(project):
 
 
 def prepare_splits(project, workers):
-    if not all(project.path(name).is_file() for name in ("train_questions", "dev_questions")):
+    source = project.path("train_questions")
+    if not source.is_file():
         return verify_retained_splits(project)
     config = project.config["split"]
-    raw = read_jsonl(project.path("train_questions"))
+    raw = read_jsonl(source)
+    if len(raw) != 6601:
+        raise ValueError("Input rows do not match the pinned BIRD training release")
     train = list(training_records(raw))
-    final = sorted(read_jsonl(project.path("dev_questions")), key=lambda row: row["question_id"])
-    if len(raw) != 6601 or [row["question_id"] for row in final] != list(range(500)):
-        raise ValueError("Input rows do not match the pinned BIRD releases")
-    final = [{**row, "sample_id": f"mini-dev-2026-{row['question_id']:03d}"} for row in final]
     train_ids = {row["db_id"] for row in train}
-    final_ids = {row["db_id"] for row in final}
-    if train_ids & final_ids:
-        raise ValueError(f"Train and final databases overlap: {sorted(train_ids & final_ids)}")
-
-    schemas = {}
-    for split, db_ids in (("sft", train_ids), ("final", final_ids)):
-        root = project.database_root(split)
-        for db_id in sorted(db_ids):
-            schemas[db_id] = schema_for(database_path(root, db_id))
+    root = project.path("train_databases")
+    schemas = {db_id: schema_for(database_path(root, db_id)) for db_id in sorted(train_ids)}
 
     rng = random.Random(config["seed"])
     dbs = sorted(train_ids)
@@ -141,7 +133,6 @@ def prepare_splits(project, workers):
         "sft": verified_train[:config["sft"]],
         "grpo": verified_train[config["sft"]:],
         "validation": validation,
-        "final": final,
     }
     ids = [row["sample_id"] for rows in splits.values() for row in rows]
     if len(ids) != len(set(ids)):
@@ -162,7 +153,7 @@ def prepare_splits(project, workers):
         }
     manifest = {
         "seed": config["seed"],
-        "sources": {name: sha256_file(project.path(name)) for name in ("train_questions", "dev_questions")},
+        "sources": {"train_questions": sha256_file(source)},
         "deduplicated_rows": len(raw) - len(train),
         "deduplication": "same db_id and Unicode-normalized case-folded question",
         "held_out_databases": sorted(held_out),
