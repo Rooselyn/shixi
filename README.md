@@ -38,6 +38,10 @@ CUDA_VISIBLE_DEVICES=0 python code check-env --require-vllm
 
 ## 1. 生成训练切分和初稿
 
+AutoDL 的精简数据布局保留已生成的 1,500 道 SFT 题、1,500 道 DAPO 题、200 道内部验证题及 BIRD Dev 2025-11-06 的 1,534 道评测题。精简后运行 `prepare` 会核验保留的训练和验证切分及其 SQLite 缓存。外部评测数据库位于 `data/bird-dev-2025-11-06/dev_databases/`。原始发布包解出的旧路径也受支持。
+
+下文的 Mini-Dev 2026 流程用于复现历史对照，复现时使用原始数据包。历史逐题结果和汇总保存在 [完整实验归档](results/archives/README.md)。本机保留的 BIRD 2025-11-06 使用文末的评测流程。
+
 以下命令均从仓库根目录运行。按数据库（database）留出内部验证库，生成 1,500 道 SFT 题、1,500 道 DAPO 题、200 道内部验证题和 500 道最终评估题。准备步骤同时执行参考 SQL 并缓存结果。
 
 本机系统盘为 30 GB，数据盘 `/root/autodl-tmp` 为 70 GB。运行实验时，将缓存、临时文件和 `--output` 目录放在数据盘。下文命令从 `/root/autodl-tmp/shixi` 执行，默认产物位置为 `/root/autodl-tmp/shixi/artifacts`。

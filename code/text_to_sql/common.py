@@ -6,6 +6,10 @@ import tomllib
 from pathlib import Path
 
 
+BIRD_DEV_DATABASES = "data/bird-dev-2025-11-06/dev_databases"
+LEGACY_DEV_DATABASES = "data/bird-mini-dev-2026/dev_databases"
+
+
 class Project:
     def __init__(self, config_path):
         config_path = Path(config_path).resolve()
@@ -14,7 +18,13 @@ class Project:
             self.config = tomllib.load(file)
 
     def path(self, name):
-        return self.root / self.config["paths"][name]
+        relative = self.config["paths"][name]
+        path = self.root / relative
+        if name == "dev_databases" and relative == BIRD_DEV_DATABASES and not path.exists():
+            legacy = self.root / LEGACY_DEV_DATABASES
+            if legacy.is_dir():
+                return legacy
+        return path
 
     def split(self, name):
         return self.path("artifacts") / "splits" / f"{name}.jsonl"

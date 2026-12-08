@@ -62,7 +62,35 @@ def select_verified(project, pool, directory, candidates, count, rejected):
     return selected
 
 
+def verify_retained_splits(project):
+    directory = project.path("artifacts") / "splits"
+    manifest_path = directory / "manifest.json"
+    if not manifest_path.is_file() or not (directory / "schemas.json").is_file():
+        raise FileNotFoundError("Provide either the original input files or the retained splits and schema cache")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    retained = {}
+    database_ids = set()
+    for split in ("sft", "grpo", "validation"):
+        path = project.split(split)
+        metadata = manifest["splits"][split]
+        rows = read_jsonl(path)
+        if (len(rows) != project.config["split"][split] or len(rows) != metadata["rows"]
+                or sha256_file(path) != metadata["sha256"]):
+            raise ValueError(f"Retained split differs from its manifest: {path}")
+        for row in rows:
+            database_ids.add(row["db_id"])
+            reference = reference_path(project, row["sample_id"])
+            if not reference.is_file():
+                raise FileNotFoundError(f"Missing retained SQLite reference cache: {reference}")
+        retained[split] = metadata
+    for db_id in sorted(database_ids):
+        database_path(project.path("train_databases"), db_id)
+    return {"mode": "retained", "seed": manifest["seed"], "splits": retained}
+
+
 def prepare_splits(project, workers):
+    if not all(project.path(name).is_file() for name in ("train_questions", "dev_questions")):
+        return verify_retained_splits(project)
     config = project.config["split"]
     raw = read_jsonl(project.path("train_questions"))
     train = list(training_records(raw))

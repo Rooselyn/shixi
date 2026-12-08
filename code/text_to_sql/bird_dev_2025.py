@@ -5,7 +5,7 @@ from multiprocessing import get_context
 from pathlib import Path
 from time import monotonic
 
-from .common import read_jsonl, sha256_file, write_json, write_jsonl
+from .common import BIRD_DEV_DATABASES, LEGACY_DEV_DATABASES, read_jsonl, sha256_file, write_json, write_jsonl
 from .database import QueryResult, database_path, matches_reference, read_reference, run_query
 from .evaluate import evaluation_metrics, official_ex, ratio
 from .opd_teacher import opd_teacher_settings
@@ -43,6 +43,11 @@ def load_benchmark(project, output):
             raise ValueError(f"BIRD questions and frozen drafts are misaligned at row {index}")
 
     inference = summary["inference"]
+    database_root = str(project.path("dev_databases").relative_to(project.root))
+    recorded_root = summary["database_root"]
+    same_databases = database_root == recorded_root or (
+        database_root == BIRD_DEV_DATABASES and recorded_root == LEGACY_DEV_DATABASES
+    )
     if (inference["model_revision"] != project.config["model"]["revision"]
             or inference["generation"] != project.config["generation"]
             or inference["draft_system"] != DRAFT_SYSTEM
@@ -51,7 +56,7 @@ def load_benchmark(project, output):
             or inference["shards"] != SHARDS
             or inference["sampling_seed"] != project.config["split"]["seed"]
             or summary["candidate_sqlite_timeout_seconds"] != project.config["sqlite"]["timeout_seconds"]
-            or summary["database_root"] != str(project.path("dev_databases").relative_to(project.root))):
+            or not same_databases):
         raise ValueError("Use the same model, runtime and scoring configuration as the frozen BIRD benchmark")
     schema_path = project.path("artifacts") / "splits" / "schemas.json"
     contract = {
