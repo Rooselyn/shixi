@@ -1,0 +1,174 @@
+{
+  "dataset": "bird-dev-2025-11-06",
+  "source_manifest": {
+    "upstream": "https://huggingface.co/datasets/birdsql/bird_sql_dev_20251106/resolve/3c11fb193e5439b338e23677fa0aae11e8b85db9/data/dev_20251106-00000-of-00001.json",
+    "revision": "3c11fb193e5439b338e23677fa0aae11e8b85db9",
+    "sha256": "ffd8018378ddb1a8794753e0a31cfc81862ff7318a5184c22f3dc4ce03a03feb",
+    "bytes": 946793
+  },
+  "audit": {
+    "questions": 1534,
+    "difficulty": {
+      "challenging": 231,
+      "moderate": 443,
+      "simple": 860
+    },
+    "databases": [
+      "california_schools",
+      "card_games",
+      "codebase_community",
+      "debit_card_specializing",
+      "european_football_2",
+      "financial",
+      "formula_1",
+      "student_club",
+      "superhero",
+      "thrombosis_prediction",
+      "toxicology"
+    ],
+    "database_overlap_with_bird_train_filtered": [],
+    "question_overlap_with_bird_train_filtered": 0,
+    "question_text_overlap_with_2026": 11,
+    "reference_sql_text_overlap_with_2026": 21,
+    "missing_local_databases": [],
+    "reference_sql_status_local_sqlite": {
+      "ok": 1531,
+      "timeout": 3
+    },
+    "non_ok_reference_sql": [
+      {
+        "question_id": 518,
+        "db_id": "card_games",
+        "status": "timeout",
+        "row_count": 0,
+        "error": "interrupted"
+      },
+      {
+        "question_id": 701,
+        "db_id": "codebase_community",
+        "status": "timeout",
+        "row_count": 0,
+        "error": "interrupted"
+      },
+      {
+        "question_id": 1131,
+        "db_id": "european_football_2",
+        "status": "timeout",
+        "row_count": 0,
+        "error": "interrupted"
+      }
+    ],
+    "empty_result_reference_sql": 6,
+    "checked_against_database_directory": "data/bird-mini-dev-2026/dev_databases",
+    "overlap_checks": {
+      "sft": {
+        "database_ids": [],
+        "same_normalized_question_ids": [],
+        "same_question_and_database_ids": [],
+        "same_sql_and_database_ids": []
+      },
+      "grpo": {
+        "database_ids": [],
+        "same_normalized_question_ids": [],
+        "same_question_and_database_ids": [],
+        "same_sql_and_database_ids": []
+      },
+      "validation": {
+        "database_ids": [],
+        "same_normalized_question_ids": [],
+        "same_question_and_database_ids": [],
+        "same_sql_and_database_ids": []
+      },
+      "final": {
+        "database_ids": [
+          "california_schools",
+          "card_games",
+          "codebase_community",
+          "debit_card_specializing",
+          "european_football_2",
+          "financial",
+          "formula_1",
+          "student_club",
+          "superhero",
+          "thrombosis_prediction",
+          "toxicology"
+        ],
+        "same_normalized_question_ids": [
+          85,
+          243,
+          379,
+          415,
+          472,
+          544,
+          730,
+          994,
+          1036,
+          1042,
+          1381
+        ],
+        "same_question_and_database_ids": [
+          85,
+          243,
+          379,
+          415,
+          472,
+          544,
+          730,
+          994,
+          1036,
+          1042,
+          1381
+        ],
+        "same_sql_and_database_ids": [
+          116,
+          120,
+          169,
+          173,
+          215,
+          379,
+          415,
+          472,
+          487,
+          544,
+          598,
+          730,
+          753,
+          962,
+          1042,
+          1076,
+          1340,
+          1344,
+          1359,
+          1381,
+          1457
+        ]
+      }
+    },
+    "reference_sql_retry_90_seconds": [
+      {
+        "question_id": 518,
+        "db_id": "card_games",
+        "status": "ok",
+        "seconds": 40.85,
+        "row_count": 546,
+        "error": ""
+      },
+      {
+        "question_id": 701,
+        "db_id": "codebase_community",
+        "status": "timeout",
+        "seconds": 90.0,
+        "row_count": 0,
+        "error": "interrupted"
+      },
+      {
+        "question_id": 1131,
+        "db_id": "european_football_2",
+        "status": "timeout",
+        "seconds": 90.02,
+        "row_count": 0,
+        "error": "interrupted"
+      }
+    ]
+  }
+}

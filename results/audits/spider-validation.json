@@ -1,0 +1,21 @@
+{
+  "source": "https://huggingface.co/datasets/xlangai/spider/resolve/0c350918f3f29ec754f1181c65cdce76cd6c133c/spider/validation-00000-of-00001.parquet",
+  "questions": 1034,
+  "database_ids": 20,
+  "sft": {
+    "matching_database_ids": [],
+    "matching_question_text": 0
+  },
+  "grpo": {
+    "matching_database_ids": [],
+    "matching_question_text": 0
+  },
+  "validation": {
+    "matching_database_ids": [],
+    "matching_question_text": 0
+  },
+  "final": {
+    "matching_database_ids": [],
+    "matching_question_text": 0
+  }
+}

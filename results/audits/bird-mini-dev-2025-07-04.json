@@ -1,0 +1,168 @@
+{
+  "dataset": "bird-mini-dev-2025-07-04",
+  "source_manifest": {
+    "upstream": "https://huggingface.co/datasets/birdsql/bird_mini_dev/resolve/5b256b5a9c17478f06ed6912612e9a14d17065c8/archive/bird_mini_dev_2025-07-04/data/mini_dev_sqlite-00000-of-00001.json",
+    "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+    "sha256": "88ceb0710163cae46a256ecea8f0a8c98286599530b60587fda5c3cfe57d45d2",
+    "bytes": 278513
+  },
+  "audit": {
+    "questions": 500,
+    "difficulty": {
+      "challenging": 102,
+      "moderate": 250,
+      "simple": 148
+    },
+    "databases": [
+      "california_schools",
+      "card_games",
+      "codebase_community",
+      "debit_card_specializing",
+      "european_football_2",
+      "financial",
+      "formula_1",
+      "student_club",
+      "superhero",
+      "thrombosis_prediction",
+      "toxicology"
+    ],
+    "database_overlap_with_bird_train_filtered": [],
+    "question_overlap_with_bird_train_filtered": 0,
+    "question_text_overlap_with_2026": 13,
+    "reference_sql_text_overlap_with_2026": 26,
+    "missing_local_databases": [],
+    "reference_sql_status_local_sqlite": {
+      "ok": 498,
+      "timeout": 2
+    },
+    "non_ok_reference_sql": [
+      {
+        "question_id": 701,
+        "db_id": "codebase_community",
+        "status": "timeout",
+        "row_count": 0,
+        "error": "interrupted"
+      },
+      {
+        "question_id": 518,
+        "db_id": "card_games",
+        "status": "timeout",
+        "row_count": 0,
+        "error": "interrupted"
+      }
+    ],
+    "empty_result_reference_sql": 0,
+    "checked_against_database_directory": "data/bird-mini-dev-2026/dev_databases",
+    "overlap_checks": {
+      "sft": {
+        "database_ids": [],
+        "same_normalized_question_ids": [],
+        "same_question_and_database_ids": [],
+        "same_sql_and_database_ids": []
+      },
+      "grpo": {
+        "database_ids": [],
+        "same_normalized_question_ids": [],
+        "same_question_and_database_ids": [],
+        "same_sql_and_database_ids": []
+      },
+      "validation": {
+        "database_ids": [],
+        "same_normalized_question_ids": [],
+        "same_question_and_database_ids": [],
+        "same_sql_and_database_ids": []
+      },
+      "final": {
+        "database_ids": [
+          "california_schools",
+          "card_games",
+          "codebase_community",
+          "debit_card_specializing",
+          "european_football_2",
+          "financial",
+          "formula_1",
+          "student_club",
+          "superhero",
+          "thrombosis_prediction",
+          "toxicology"
+        ],
+        "same_normalized_question_ids": [
+          1381,
+          1036,
+          1042,
+          994,
+          730,
+          544,
+          379,
+          415,
+          472,
+          243,
+          48,
+          77,
+          85
+        ],
+        "same_question_and_database_ids": [
+          1381,
+          1036,
+          1042,
+          994,
+          730,
+          544,
+          379,
+          415,
+          472,
+          243,
+          48,
+          77,
+          85
+        ],
+        "same_sql_and_database_ids": [
+          1340,
+          1344,
+          1359,
+          1381,
+          1457,
+          1036,
+          1042,
+          1076,
+          730,
+          753,
+          544,
+          598,
+          379,
+          415,
+          472,
+          487,
+          215,
+          282,
+          48,
+          62,
+          77,
+          85,
+          116,
+          169,
+          173,
+          120
+        ]
+      }
+    },
+    "reference_sql_retry_90_seconds": [
+      {
+        "question_id": 701,
+        "db_id": "codebase_community",
+        "status": "timeout",
+        "seconds": 90.0,
+        "row_count": 0,
+        "error": "interrupted"
+      },
+      {
+        "question_id": 518,
+        "db_id": "card_games",
+        "status": "ok",
+        "seconds": 42.02,
+        "row_count": 546,
+        "error": ""
+      }
+    ]
+  }
+}
