@@ -1,8 +1,22 @@
 # Qwen3.5-4B Text-to-SQL 后训练
 
-双 RTX PRO 6000 的七项正式实验、实际参数与评测见 [后训练实验汇总](后训练实验汇总.md)。逐题预测、采样日志与训练曲线可从 [完整实验归档](results/archives/README.md) 获取。
+双 RTX PRO 6000 共完成七项正式实验。在 BIRD Dev 2025-11-06 的 1,534 道题上，普通初稿 EX 为 39.18%，SFT 为 48.83%，全覆盖二值 DAPO 为 **50.59%（776/1,534）**。各项实验的实际参数和结果见 [后训练实验汇总](后训练实验汇总.md)。
 
 冻结模型生成 SQLite 初稿。修订模型读取题目、数据库结构（schema）、初稿和执行反馈，输出 `KEEP` 或 `REWRITE`。监督微调（SFT）用执行结果构造标签。强化学习（RL）从同一个 SFT 适配器出发，分别训练 DAPO 二值执行奖励和正确保留奖励。任务定义见 [后训练项目.md](后训练项目.md)。
+
+## 实验结果与目录
+
+| 路径 | 内容 |
+| --- | --- |
+| `results/benchmarks/` | GitHub 可直接浏览的评测汇总，包含 BIRD Dev 2025、内部验证及历史 Mini-Dev 2026 |
+| `results/training/` | GitHub 可直接浏览的训练参数、指标、逐步 CSV 和曲线 |
+| `results/archives/` | 完整结果归档，含逐题初稿、预测、DAPO 候选、训练日志、训练状态和诊断。解压后保留原始 `artifacts/` 相对路径 |
+| `artifacts/train/` | 本地训练运行目录，含日志、曲线、LoRA 权重和可续训的检查点 |
+| `artifacts/bird-dev-2025-11-06/`、`artifacts/validation/`、`artifacts/final/` | 本地 BIRD 外评、内部验证和历史 Mini-Dev 2026 逐题输出 |
+| `artifacts/splits/`、`artifacts/drafts/`、`artifacts/reference/` | 本地题目切分、固定初稿及执行参考结果。BIRD 外评的参考缓存在其评测目录下 |
+| `vendor/bird-mini-dev/` | BIRD 官方 EX 判分实现，内部验证的官方对照和 BIRD 外部评测会加载这里的代码 |
+
+`artifacts/` 是完整运行目录，包含模型权重、优化器状态以及从原始数据生成的评分输入缓存，因此整目录由 Git 忽略。实验结果另存于 `results/`。查分数和曲线可直接打开结果文件，查逐题 SQL 和完整日志可下载对应 ZIP。[评测指标](results/benchmarks/) · [训练曲线](results/training/) · [完整归档索引](results/archives/README.md)
 
 ## AutoDL 安装
 
@@ -42,7 +56,7 @@ AutoDL 的精简数据布局保留已生成的 1,500 道 SFT 题、1,500 道 DAP
 
 下文的 Mini-Dev 2026 流程用于复现历史对照，复现时使用原始数据包。历史逐题结果和汇总保存在 [完整实验归档](results/archives/README.md)。本机保留的 BIRD 2025-11-06 使用文末的评测流程。
 
-以下命令均从仓库根目录运行。按数据库（database）留出内部验证库，生成 1,500 道 SFT 题、1,500 道 DAPO 题、200 道内部验证题和 500 道最终评估题。准备步骤同时执行参考 SQL 并缓存结果。
+以下命令均从仓库根目录运行。从原始发布包重建时，`prepare` 按数据库留出内部验证库，生成 1,500 道 SFT 题、1,500 道 DAPO 题、200 道内部验证题和 500 道历史评估题，同时执行参考 SQL 并缓存结果。
 
 本机系统盘为 30 GB，数据盘 `/root/autodl-tmp` 为 70 GB。运行实验时，将缓存、临时文件和 `--output` 目录放在数据盘。下文命令从 `/root/autodl-tmp/shixi` 执行，默认产物位置为 `/root/autodl-tmp/shixi/artifacts`。
 
@@ -50,30 +64,33 @@ AutoDL 的精简数据布局保留已生成的 1,500 道 SFT 题、1,500 道 DAP
 python code prepare --workers 12
 python code cpu-check --limit 16
 
-CUDA_VISIBLE_DEVICES=0 python code drafts --split sft --batch-size 8
-CUDA_VISIBLE_DEVICES=1 python code drafts --split grpo --batch-size 8
-CUDA_VISIBLE_DEVICES=0 python code drafts --split validation --batch-size 8
+draft_options=(--batch-size 96 --batch-token-budget 131072 --group-by-length)
+CUDA_VISIBLE_DEVICES=0 python code drafts --split sft "${draft_options[@]}"
+CUDA_VISIBLE_DEVICES=1 python code drafts --split grpo "${draft_options[@]}"
+CUDA_VISIBLE_DEVICES=0 python code drafts --split validation --shards 2 --shard-index 0 "${draft_options[@]}"
+CUDA_VISIBLE_DEVICES=1 python code drafts --split validation --shards 2 --shard-index 1 "${draft_options[@]}"
 ```
 
-可在两个终端并行运行 SFT 和 DAPO 初稿。命令中的 `grpo` 是训练数据切分名。初稿、修订评估、在线候选均用核采样（Top-p sampling），`top_p=0.95`。初稿与修订温度为 0.7，DAPO 在线采样温度为 1.35。输入预算为 8192 tokens，输出上限为 1024 tokens。缓存按切分写入 `artifacts/drafts/top-p/`，同配置可续算。
+可在两个终端并行运行 SFT 和 DAPO 初稿。命令中的 `grpo` 是训练数据切分名。初稿、修订评估及在线候选均使用 `top_p=0.95`。初稿与修订评估温度为 0.7，输出上限为 1,024 token。DAPO 在线采样温度为 1.35，输出上限为 512 token。输入预算为 8,192 token。初稿缓存写入 `artifacts/drafts/top-p/`，同配置可续算。
 
 ## 2. 正式训练参数
 
-以下是双 A800-80GB 的首轮对照参考。训练卡使用 GPU 0，vLLM 在线采样用 GPU 1。在本机双 RTX PRO 6000 Blackwell 上，先用短跑测量峰值显存、每步耗时和有效样本吞吐量，再确定微批量、梯度累积和正式步数。两组 DAPO 顺序运行，使用相同的冻结初稿、SFT 检查点、训练集、种子与采样配置。
+以下是双 RTX PRO 6000 Blackwell 的实跑参数。SFT 使用双卡 DDP，每卡持有一份模型并处理独立数据分片。DAPO 的 GPU 0 更新模型，GPU 1 用 vLLM 在线采样。两组 DAPO 从同一份 SFT LoRA 开始，共用固定初稿和训练集。
 
-| 方法 | 学习率 | 轮数（epochs） | 每卡微批量（micro-batch） | 梯度累积（accumulation） | 计划优化器步数 |
+| 方法 | 学习率 | 微批量 | 梯度累积 | 实际优化步数 | 检查点间隔 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| SFT | 1e-4 | 2 | 1 | 4 | 750 |
-| DAPO 二值奖励 | 1e-5 | 1 | 1 | 32 | 375 |
-| DAPO 正确保留奖励 0.10 | 1e-5 | 1 | 1 | 32 | 375 |
+| SFT，2 轮 | 1e-4 | 每卡 4 题 | 1 | 376 | 50 |
+| DAPO-1，二值奖励 | 1e-5 | 8 条候选 | 4 | 64 | 16 |
+| DAPO-2，正确 KEEP 加 0.10 | 1e-5 | 8 条候选 | 4 | 64 | 16 |
 
-按表中配置，SFT 每步处理 4 道题。DAPO 每题保留 8 个候选槽位，一步收集 4 个有效组，共 32 条候选参与优化。每题最多采样 4 轮，含首轮，最多生成 32 条候选。若一组含截断候选，下一轮只重采这些槽位。候选均已结束但奖励零方差时，下一轮重采整组。4 轮后仍无法形成有效组，就换题。补采达到步内上限或候选池用尽仍凑不齐有效组时，DAPO 正常停止并保留逐候选记录。每 100 个优化器步保存一次检查点，保留最近两个。省略 `--steps` 时由轮数决定步数。传入正整数 `--steps` 可设置目标步数。
+SFT 每个完整步全局处理 8 道题。两组 DAPO 每题保留 8 个候选槽位，每步用 4 个有效组更新。若一组含截断候选，下一轮只重采这些槽位。候选均已结束但奖励零方差时，下一轮重采整组。每题最多采样 4 轮，含首轮。补采达到步内上限或题池用尽时，DAPO 保存实际训练进度和逐候选记录并正常停止。训练保留最近两份检查点。
 
 提前停止时，`metrics.json` 的 `status` 为 `stopped`。其中记录已完成的优化器步数、实际训练的题目次数和去重题数、参与训练的候选数，以及最后一轮补采的结果和被丢弃的已选题目。已有优化器步时会保存停止时的适配器。首步前停止时，步数和已训练题数均为 0，仅保存训练状态及采样诊断。
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python code sft --epochs 2 --batch-size 1 --accumulation 4 \
-  --save-steps 100 --output artifacts/train/sft
+CUDA_VISIBLE_DEVICES=0,1 python -m torch.distributed.run --standalone --nproc-per-node=2 \
+  code sft --epochs 2 --batch-size 4 --accumulation 1 --group-by-length \
+  --save-steps 50 --output artifacts/train/sft
 ```
 
 在第二个终端启动 vLLM。保持终端运行，等服务就绪后进入下一步。
@@ -87,7 +104,7 @@ export VLLM_CACHE_ROOT="$PWD/.cache/vllm" TRITON_CACHE_DIR="$PWD/.cache/triton"
 export HF_HUB_OFFLINE=1 NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
 CUDA_VISIBLE_DEVICES=1 trl vllm-serve --model "$PWD/models/Qwen3.5-4B" \
   --host 127.0.0.1 --port 8002 --dtype bfloat16 --max-model-len 9216 \
-  --gpu-memory-utilization 0.85 --enforce-eager
+  --gpu-memory-utilization 0.80
 ```
 
 回到训练终端执行两组 DAPO。二值奖励取 0 或 1。保留奖励组只在 `KEEP` 且初稿正确时加 0.10。两组使用 token 级损失、0.20/0.28 非对称裁剪（Clip-Higher）和过长奖励塑形（Overlong Reward Shaping）。[DAPO 论文](https://arxiv.org/html/2503.14476v1) · [TRL 1.8 文档](https://huggingface.co/docs/trl/v1.8.0/en/grpo_trainer)
@@ -95,20 +112,22 @@ CUDA_VISIBLE_DEVICES=1 trl vllm-serve --model "$PWD/models/Qwen3.5-4B" \
 ```bash
 export NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
 
-CUDA_VISIBLE_DEVICES=0 python code dapo --epochs 1 --batch-size 1 --accumulation 32 \
-  --save-steps 100 --adapter artifacts/train/sft --reward binary \
+CUDA_VISIBLE_DEVICES=0 python code dapo --steps 64 --batch-size 8 --accumulation 4 \
+  --save-steps 16 --rollout-groups-per-call 4 --max-completion-length 512 \
+  --adapter artifacts/train/sft --reward binary \
   --vllm-server-url http://127.0.0.1:8002 --output artifacts/train/dapo-binary
 
-CUDA_VISIBLE_DEVICES=0 python code dapo --epochs 1 --batch-size 1 --accumulation 32 \
-  --save-steps 100 --adapter artifacts/train/sft --reward keep --keep-bonus 0.10 \
+CUDA_VISIBLE_DEVICES=0 python code dapo --steps 64 --batch-size 8 --accumulation 4 \
+  --save-steps 16 --rollout-groups-per-call 4 --max-completion-length 512 \
+  --adapter artifacts/train/sft --reward keep --keep-bonus 0.10 \
   --vllm-server-url http://127.0.0.1:8002 --output artifacts/train/dapo-keep
 ```
 
-单 A800 可以省略 `--vllm-server-url`，使用 Transformers 在线采样。建议将 DAPO 梯度累积改为 8，一次优化使用 1 个有效组，完整 1 轮对应 1,500 步。若双卡在 NCCL 初始化处停滞，可给训练和 vLLM 两个进程同时设置 `NCCL_SOCKET_IFNAME=lo NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 NCCL_CUMEM_HOST_ENABLE=0`，再复查连通性。
+单卡可以省略 `--vllm-server-url`，使用 Transformers 在线采样。若双卡在 NCCL 初始化处停滞，可给训练和 vLLM 两个进程同时设置 `NCCL_SOCKET_IFNAME=lo NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 NCCL_CUMEM_HOST_ENABLE=0`，再复查连通性。
 
 ## 3. 内部验证和最终评估
 
-先统一在 200 道内部验证题上比较五个方法。用执行准确率（execution accuracy，EX）、错误初稿修复率（repair rate）和正确初稿误改率（regression rate）选配置。在完成内部选型后生成 500 道最终评估题的初稿，再将同一对照命令中的 `validation` 改成 `final`。最终评估逐题核对 BIRD 官方 EX。
+先统一在 200 道内部验证题上比较五个方法，关注执行准确率（EX）、错误初稿修复率和正确初稿误改率。当前外部评测采用 BIRD Dev 2025-11-06，命令见下文。历史 Mini-Dev 2026 的 500 题结果仍可在归档中查看。
 
 ```bash
 evaluate_all() {
@@ -120,16 +139,15 @@ evaluate_all() {
       sft|dapo-binary|dapo-keep) adapter=(--adapter "artifacts/train/$variant") ;;
     esac
     CUDA_VISIBLE_DEVICES=0 python code evaluate --split "$split" --variant "$variant" \
-      "${adapter[@]}" --compare-official --output "artifacts/$split/$variant" || return
+      "${adapter[@]}" --compare-official --batch-size 48 --batch-token-budget 98304 \
+      --group-by-length --output "artifacts/$split/$variant" || return
   done
 }
 
 evaluate_all validation
-
-# 内部验证选型完成后执行。
-CUDA_VISIBLE_DEVICES=0 python code drafts --split final --batch-size 8
-evaluate_all final
 ```
+
+使用原始资产包复现历史 Mini-Dev 2026 时，在同一 shell 生成 `final` 初稿并调用 `evaluate_all final`。精简数据布局使用保留下来的内部验证和 BIRD Dev 2025-11-06 两个评测入口。
 
 训练目录包含 `metrics.json` 和 `trainer_state.json`。有逐步损失记录时，还会生成 `training_history.csv` 和 `training_curves.png`。DAPO 另外保存 `rollouts.jsonl`，记录入选、零方差和截断候选。评估目录保存逐题结果 `predictions.jsonl` 和指标 `metrics.json`。需要从逐步日志重绘曲线时，执行 `python code curves --run-dir artifacts/train/sft`。
 
@@ -159,7 +177,7 @@ CUDA_VISIBLE_DEVICES=0 PYTORCH_ALLOC_CONF=expandable_segments:True python code d
 
 用官方 Qwen3.6-27B（27B 稠密模型）作 BF16 教师，4B 学生从同一 SFT LoRA 初始化。教师快照约 52 GiB。AutoDL 的 `models/Qwen3.6-27B` 链接到 `/dev/shm`，训练结果写到数据盘。共享内存中的模型文件随实例重启清空。代码校验固定版本的教师配置、分词器、聊天模板和权重索引，逐题校验两个模板渲染出的文本前缀，两端用相同的 token ID 和结束符。GPU 0 用当前学生采样并更新 LoRA，GPU 1 用冻结教师在同一序列上做前向。对回复位置做逐 token reverse KL，并按回复平均；提示和 EOS 后填充被掩码。达到生成上限的回复保留真实前缀并记录截断。SQLite 执行指标在验证与最终评测阶段计算。[Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B) · [OPD 方法](https://thinkingmachines.ai/blog/on-policy-distillation/)
 
-正式训练前先在 `test_tmp` 跑 32–64 道训练题，检查 teacher/student 设备放置、EOS 掩码、loss、真实 LoRA 更新和显存。用内部验证题核对教师输出格式与修订能力。首轮使用每题 1 条回答，微批 2、梯度累积 8、学习率 5e-6，每 32 步保存一次，完整 1,500 题约 94 次更新。保留训练曲线、采样轨迹、最近两份周期检查点和最终 LoRA。
+已完成的原版 OPD 使用每题 1 条回答，微批 4、梯度累积 4、学习率 5e-6，训练 1,500 题共 94 步，每 16 步保存。教师权重已从本机卸载，以下是历史实验的复现命令。强化版对照和教师单独评测见 [实验汇总](后训练实验汇总.md)。
 
 ~~~bash
 teacher=models/Qwen3.6-27B
@@ -171,12 +189,13 @@ HF_HUB_OFFLINE=0 HF_HOME=/dev/shm/shixi-hf HF_HUB_CACHE=/dev/shm/shixi-hf/hub \
   --local-dir "$teacher"
 
 CUDA_VISIBLE_DEVICES=0,1 python code opd --adapter artifacts/train/sft \
-  --teacher "$teacher" --output artifacts/train/opd-qwen36-27b
+  --teacher "$teacher" --epochs 1 --batch-size 4 --accumulation 4 --save-steps 16 \
+  --max-completion-length 512 --output artifacts/train/opd-qwen36-27b
 ~~~
 
 ## 阶段 6、7 · BIRD Dev 2025-11-06 评测
 
-两阶段均完成后，在两张卡并行评测 1,534 道题。复用此前 BIRD Dev 2025 的冻结初稿、参考结果、采样种子和官方 EX 判分口径。输出包含总体及分难度 EX、修复率、可执行但答错初稿的修复率、误改率、格式动作、截断和逐题预测。三个参考查询超时的题继续保留在分母中，五个原方法的指标一并写入汇总，方便对照。
+两阶段均完成后，在两张卡并行评测 1,534 道题。命令需要本地的 BIRD 题目、SQLite 库、冻结初稿、参考缓存和训练好的 LoRA。评测复用固定采样种子及 `vendor/bird-mini-dev/` 的官方 EX 判分。输出包含总体及分难度 EX、修复率、可执行但答错初稿的修复率、误改率、格式动作、截断和逐题预测。三个参考查询超时的题保留在分母中。已有结果可直接查看 [BIRD 评测汇总](results/benchmarks/bird-dev-2025-11-06-stage6-stage7/summary.json)。
 
 ~~~bash
 options=(--dapo-adapter artifacts/train/dapo-binary-coverage \
