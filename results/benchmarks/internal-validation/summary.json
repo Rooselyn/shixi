@@ -1,0 +1,152 @@
+{
+  "split": "validation",
+  "samples": 200,
+  "methods": {
+    "draft": {
+      "official_execution_accuracy": {
+        "numerator": 82,
+        "denominator": 200,
+        "rate": 0.41
+      },
+      "repair_rate": {
+        "numerator": 0,
+        "denominator": 118,
+        "rate": 0.0
+      },
+      "regression_rate": {
+        "numerator": 0,
+        "denominator": 82,
+        "rate": 0.0
+      },
+      "executable_wrong_repair_rate": {
+        "numerator": 0,
+        "denominator": 87,
+        "rate": 0.0
+      },
+      "actions": {
+        "DRAFT": 200
+      },
+      "wall_seconds": 85.10672486689873,
+      "peak_gpu_reserved_bytes": null
+    },
+    "prompt": {
+      "official_execution_accuracy": {
+        "numerator": 88,
+        "denominator": 200,
+        "rate": 0.44
+      },
+      "repair_rate": {
+        "numerator": 11,
+        "denominator": 118,
+        "rate": 0.09322033898305085
+      },
+      "regression_rate": {
+        "numerator": 5,
+        "denominator": 82,
+        "rate": 0.06097560975609756
+      },
+      "executable_wrong_repair_rate": {
+        "numerator": 6,
+        "denominator": 87,
+        "rate": 0.06896551724137931
+      },
+      "actions": {
+        "KEEP": 89,
+        "REWRITE": 107,
+        "INVALID": 4
+      },
+      "wall_seconds": 304.62070483807474,
+      "peak_gpu_reserved_bytes": 21076377600
+    },
+    "sft": {
+      "official_execution_accuracy": {
+        "numerator": 109,
+        "denominator": 200,
+        "rate": 0.545
+      },
+      "repair_rate": {
+        "numerator": 27,
+        "denominator": 118,
+        "rate": 0.2288135593220339
+      },
+      "regression_rate": {
+        "numerator": 0,
+        "denominator": 82,
+        "rate": 0.0
+      },
+      "executable_wrong_repair_rate": {
+        "numerator": 13,
+        "denominator": 87,
+        "rate": 0.14942528735632185
+      },
+      "actions": {
+        "KEEP": 108,
+        "REWRITE": 92
+      },
+      "wall_seconds": 297.3739167698659,
+      "peak_gpu_reserved_bytes": 23261609984
+    },
+    "dapo-binary": {
+      "official_execution_accuracy": {
+        "numerator": 117,
+        "denominator": 200,
+        "rate": 0.585
+      },
+      "repair_rate": {
+        "numerator": 35,
+        "denominator": 118,
+        "rate": 0.2966101694915254
+      },
+      "regression_rate": {
+        "numerator": 0,
+        "denominator": 82,
+        "rate": 0.0
+      },
+      "executable_wrong_repair_rate": {
+        "numerator": 17,
+        "denominator": 87,
+        "rate": 0.19540229885057472
+      },
+      "actions": {
+        "KEEP": 112,
+        "REWRITE": 88
+      },
+      "wall_seconds": 209.1544192309957,
+      "peak_gpu_reserved_bytes": 23261609984
+    },
+    "dapo-keep": {
+      "official_execution_accuracy": {
+        "numerator": 115,
+        "denominator": 200,
+        "rate": 0.575
+      },
+      "repair_rate": {
+        "numerator": 33,
+        "denominator": 118,
+        "rate": 0.2796610169491525
+      },
+      "regression_rate": {
+        "numerator": 0,
+        "denominator": 82,
+        "rate": 0.0
+      },
+      "executable_wrong_repair_rate": {
+        "numerator": 17,
+        "denominator": 87,
+        "rate": 0.19540229885057472
+      },
+      "actions": {
+        "KEEP": 116,
+        "REWRITE": 84
+      },
+      "wall_seconds": 295.4542902610265,
+      "peak_gpu_reserved_bytes": 23261609984
+    }
+  },
+  "selection": {
+    "criterion": "Highest official execution accuracy, then fewest regressions",
+    "variants": [
+      "dapo-binary"
+    ]
+  }
+}

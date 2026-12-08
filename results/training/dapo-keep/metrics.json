@@ -1,0 +1,60 @@
+{
+  "train_runtime": 3886.5706,
+  "train_samples_per_second": 0.527,
+  "train_steps_per_second": 0.016,
+  "total_flos": 0.0,
+  "train_loss": 0.15739926890819333,
+  "epoch": 0.17066666666666666,
+  "trainable_tensors": 256,
+  "changed_tensors": 256,
+  "l2_change": 0.30182966801356775,
+  "max_abs_change": 0.0002800681395456195,
+  "global_step": 64,
+  "effective_update": true,
+  "wall_seconds": 3887.969109095866,
+  "gpu_hours": 1.079991419193296,
+  "peak_gpu_allocated_bytes": 37834492928,
+  "peak_gpu_reserved_bytes": 39371931648,
+  "peak_gpu_reserved_bytes_by_rank": [
+    39371931648
+  ],
+  "rollout_candidates": 20989,
+  "rollout_groups": 888,
+  "rollout_group_status": {
+    "zero_variance": 532,
+    "selected": 256,
+    "surplus": 37,
+    "truncated": 63
+  },
+  "zero_variance_groups": 532,
+  "zero_variance_fraction": 0.5990990990990991,
+  "mean_group_reward_variance": 0.06416107469850833,
+  "rollout_generated_tokens": 589485,
+  "rollout_tokens_per_training_second": 151.61771697745888,
+  "rollout_actions": {
+    "KEEP": 16728,
+    "REWRITE": 3654,
+    "INVALID": 607
+  },
+  "rollout_execution_status": {
+    "ok": 18533,
+    "error": 1847,
+    "truncated": 570,
+    "invalid_format": 37,
+    "timeout": 2
+  },
+  "rollout_resampled_groups": 723,
+  "rollout_resampled_candidates": 13885,
+  "rollout_resampling_rounds": {
+    "zero_variance": 1676,
+    "truncated": 313
+  },
+  "trained_sample_occurrences": 256,
+  "trained_unique_samples": 217,
+  "trained_candidates": 2048,
+  "status": "completed",
+  "stop_reason": null,
+  "sampling_stop": null,
+  "resumed_from_step": 0,
+  "attempted_unique_samples": 684
+}

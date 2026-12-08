@@ -1,0 +1,64 @@
+{
+  "train_runtime": 6492.581,
+  "train_samples_per_second": 1.853,
+  "train_steps_per_second": 0.029,
+  "total_flos": 0.0,
+  "train_loss": 0.12560722508897015,
+  "epoch": 0.3422459893048128,
+  "trainable_tensors": 256,
+  "changed_tensors": 256,
+  "l2_change": 0.4287504295285801,
+  "max_abs_change": 0.00045853323535993695,
+  "global_step": 64,
+  "effective_update": true,
+  "wall_seconds": 6493.944353021914,
+  "gpu_hours": 1.8038734313949762,
+  "peak_gpu_allocated_bytes": 38637110784,
+  "peak_gpu_reserved_bytes": 40273707008,
+  "peak_gpu_reserved_bytes_by_rank": [
+    40273707008
+  ],
+  "rollout_candidates": 35772,
+  "rollout_groups": 1500,
+  "attempted_unique_samples": 1500,
+  "rollout_group_status": {
+    "selected": 511,
+    "zero_variance": 889,
+    "truncated": 100
+  },
+  "zero_variance_groups": 889,
+  "zero_variance_fraction": 0.5926666666666667,
+  "mean_group_reward_variance": 0.06778938166300456,
+  "rollout_generated_tokens": 997792,
+  "rollout_tokens_per_training_second": 153.64960735083665,
+  "rollout_actions": {
+    "REWRITE": 6502,
+    "KEEP": 28290,
+    "INVALID": 980
+  },
+  "rollout_execution_status": {
+    "ok": 32001,
+    "error": 2762,
+    "truncated": 939,
+    "invalid_format": 41,
+    "timeout": 29
+  },
+  "rollout_resampled_groups": 1255,
+  "rollout_resampled_candidates": 23772,
+  "rollout_resampling_rounds": {
+    "zero_variance": 2874,
+    "truncated": 504
+  },
+  "trained_sample_occurrences": 511,
+  "trained_unique_samples": 511,
+  "trained_candidates": 4088,
+  "coverage_target": 1500,
+  "coverage_complete": true,
+  "attempted_sample_ids_count": 1500,
+  "unattempted_sample_ids_count": 0,
+  "trained_sample_counts_count": 511,
+  "status": "completed",
+  "stop_reason": "coverage_complete",
+  "sampling_stop": null,
+  "resumed_from_step": 0
+}

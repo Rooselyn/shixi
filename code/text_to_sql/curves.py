@@ -31,6 +31,7 @@ def export_training_curves(run_dir):
         ("reward", "Mean reward"),
         ("sqlite/zero_variance_fraction", "Zero-variance group fraction"),
         ("dapo/attempted_groups", "Rollout groups attempted"),
+        ("dapo/attempted_unique_samples", "Cumulative distinct prompts attempted"),
         ("dapo/truncated_group_fraction", "Truncated group fraction"),
     ]
     panels = [(field, label) for field, label in panels if field in columns]

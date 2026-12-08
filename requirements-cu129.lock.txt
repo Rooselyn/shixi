@@ -41,6 +41,7 @@ fastapi-cli==0.0.34
 fastapi-cloud-cli==0.29.0
 fastar==0.12.0
 filelock==4.3.3
+fla-core==0.4.2
 flashinfer-cubin==0.6.6
 flashinfer-python==0.6.6
 fonttools==4.69.1

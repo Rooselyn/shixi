@@ -1,0 +1,70 @@
+{
+  "split": "validation",
+  "variant": "prompt",
+  "sample_ids_count": 200,
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "adapter_sha256": null,
+  "revision_system": "You review one draft SQLite query against the question, schema, optional evidence, and execution feedback. Decide if its result answers the question. If it is correct, reply exactly KEEP. Otherwise, reply REWRITE on the first line and exactly one replacement read-only SQLite query on the following lines. Do not use Markdown or explain your choice.",
+  "max_new_tokens": 1024,
+  "batch_size": 48,
+  "batch_token_budget": 98304,
+  "group_by_length": true,
+  "peak_gpu_reserved_bytes": 21076377600,
+  "draft_decoding": "top_p",
+  "decoding": "top_p",
+  "sampling": {
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "top_k": 0
+  },
+  "sampling_seed": 202607,
+  "enable_thinking": false,
+  "execution_accuracy": {
+    "numerator": 88,
+    "denominator": 200,
+    "rate": 0.44
+  },
+  "repair_rate": {
+    "numerator": 11,
+    "denominator": 118,
+    "rate": 0.09322033898305085
+  },
+  "executable_wrong_repair_rate": {
+    "numerator": 6,
+    "denominator": 87,
+    "rate": 0.06896551724137931
+  },
+  "regression_rate": {
+    "numerator": 5,
+    "denominator": 82,
+    "rate": 0.06097560975609756
+  },
+  "actions": {
+    "KEEP": 89,
+    "REWRITE": 107,
+    "INVALID": 4
+  },
+  "final_execution_status": {
+    "ok": 180,
+    "invalid_format": 3,
+    "error": 15,
+    "timeout": 1,
+    "truncated": 1
+  },
+  "draft_generated_tokens": 7936,
+  "revision_generated_tokens": 7357,
+  "draft_truncated": 0,
+  "revision_truncated": 1,
+  "draft_generation_seconds": 38.26014965679497,
+  "revision_generation_seconds": 124.50672832713428,
+  "draft_execution_seconds": 51.74961784062907,
+  "rewrite_execution_seconds": 52.82577481283806,
+  "official_execution_accuracy": {
+    "numerator": 88,
+    "denominator": 200,
+    "rate": 0.44
+  },
+  "official_disagreement_ids_count": 0,
+  "wall_seconds": 304.62070483807474
+}

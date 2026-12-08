@@ -46,22 +46,31 @@ def sampling_options(project):
     return {"do_sample": True, "temperature": settings["temperature"], "top_p": settings["top_p"], "top_k": 0}
 
 
-def generate(model, tokenizer, prompts, *, max_new_tokens, max_prompt_tokens, sampling):
+def generate(model, tokenizer, prompts, *, max_new_tokens, max_prompt_tokens, sampling,
+             batch_token_budget=None, group_by_length=False):
+    batch_token_budget = max_prompt_tokens if batch_token_budget is None else batch_token_budget
     token_lengths = [len(ids) for ids in tokenizer(prompts, add_special_tokens=False).input_ids]
     if max(token_lengths) > max_prompt_tokens:
         raise ValueError(f"Prompt length {max(token_lengths)} exceeds configured limit {max_prompt_tokens}")
-    responses = []
+    order = list(range(len(prompts)))
+    if group_by_length:
+        order.sort(key=token_lengths.__getitem__)
+    responses = [None] * len(prompts)
     start = 0
     while start < len(prompts):
         end = start + 1
-        longest = token_lengths[start]
+        longest = token_lengths[order[start]]
         while end < len(prompts):
-            next_longest = max(longest, token_lengths[end])
-            if (next_longest + max_new_tokens) * (end + 1 - start) > max_prompt_tokens:
+            next_longest = max(longest, token_lengths[order[end]])
+            if (next_longest + max_new_tokens) * (end + 1 - start) > batch_token_budget:
                 break
             longest = next_longest
             end += 1
-        responses.extend(generate_batch(model, tokenizer, prompts[start:end], max_new_tokens, sampling))
+        indices = order[start:end]
+        batch = [prompts[index] for index in indices]
+        for index, response in zip(indices, generate_batch(model, tokenizer, batch, max_new_tokens, sampling),
+                                   strict=True):
+            responses[index] = response
         start = end
     return responses
 
@@ -191,7 +200,8 @@ def score_draft(project, split, row, response):
     }
 
 
-def generate_drafts(project, split, limit, shards, shard_index, batch_size):
+def generate_drafts(project, split, limit, shards, shard_index, batch_size,
+                    batch_token_budget=None, group_by_length=False):
     all_rows = read_jsonl(project.split(split))
     rows = all_rows[:limit][shard_index::shards]
     if not rows:
@@ -232,6 +242,8 @@ def generate_drafts(project, split, limit, shards, shard_index, batch_size):
                 model, tokenizer, prompts, max_new_tokens=settings["max_new_tokens"],
                 max_prompt_tokens=settings["max_prompt_tokens"],
                 sampling=settings["sampling"],
+                batch_token_budget=batch_token_budget,
+                group_by_length=group_by_length,
             )
             scores = [
                 executor.submit(score_draft, project, split, row, response)

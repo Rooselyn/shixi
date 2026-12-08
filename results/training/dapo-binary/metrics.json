@@ -1,0 +1,60 @@
+{
+  "train_runtime": 1945.4028,
+  "total_flos": 0.0,
+  "train_loss": 0.20064710176666267,
+  "epoch": 0.17066666666666666,
+  "trainable_tensors": 256,
+  "changed_tensors": 256,
+  "l2_change": 0.2945607955565569,
+  "max_abs_change": 0.0002789553254842758,
+  "global_step": 64,
+  "effective_update": true,
+  "wall_seconds": 3678.882311262656,
+  "gpu_hours": 1.0219117531285156,
+  "peak_gpu_allocated_bytes": 37557320192,
+  "peak_gpu_reserved_bytes": 39120273408,
+  "peak_gpu_reserved_bytes_by_rank": [
+    39120273408
+  ],
+  "rollout_candidates": 18807,
+  "rollout_groups": 812,
+  "rollout_group_status": {
+    "truncated": 52,
+    "selected": 256,
+    "zero_variance": 458,
+    "surplus": 46
+  },
+  "zero_variance_groups": 458,
+  "zero_variance_fraction": 0.5640394088669951,
+  "mean_group_reward_variance": 0.06770227930228699,
+  "rollout_generated_tokens": 534192,
+  "rollout_tokens_per_training_second": 145.20497118502715,
+  "rollout_actions": {
+    "KEEP": 14809,
+    "REWRITE": 3468,
+    "INVALID": 530
+  },
+  "rollout_execution_status": {
+    "ok": 16762,
+    "error": 1511,
+    "truncated": 498,
+    "invalid_format": 32,
+    "timeout": 4
+  },
+  "rollout_resampled_groups": 657,
+  "rollout_resampled_candidates": 12311,
+  "rollout_resampling_rounds": {
+    "zero_variance": 1485,
+    "truncated": 280
+  },
+  "trained_sample_occurrences": 256,
+  "trained_unique_samples": 226,
+  "trained_candidates": 2048,
+  "status": "completed",
+  "stop_reason": null,
+  "sampling_stop": null,
+  "resumed_from_step": 32,
+  "previous_training_step_seconds": 1731.9179913357366,
+  "resume_segment_wall_seconds": 1946.9643199269194,
+  "attempted_unique_samples": 648
+}

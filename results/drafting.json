@@ -1,0 +1,182 @@
+{
+  "sft": {
+    "total": 1500,
+    "correct": 748,
+    "shards": [
+      {
+        "shard_index": 0,
+        "shards": 1,
+        "settings": {
+          "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+          "split_sha256": "542a7888d76482c7f3cc8de6cf11074a8d9952eb85538373611896714ec4d35c",
+          "schema_sha256": "0195a0d76d209edb5cd5e4ac42913b610927e6b721aec3f8f1fdeecb1b1bf035",
+          "draft_system": "You translate questions into SQLite queries. Return exactly one read-only SQL query without Markdown, reasoning, or commentary. Use only the given database schema.",
+          "enable_thinking": false,
+          "decoding": "top_p",
+          "sampling": {
+            "do_sample": true,
+            "temperature": 0.7,
+            "top_p": 0.95,
+            "top_k": 0
+          },
+          "sampling_seed": 202607,
+          "max_new_tokens": 1024,
+          "max_prompt_tokens": 8192,
+          "sqlite": {
+            "timeout_seconds": 30.0,
+            "training_timeout_seconds": 10.0,
+            "preview_rows": 4
+          }
+        }
+      }
+    ]
+  },
+  "grpo": {
+    "total": 1500,
+    "correct": 759,
+    "shards": [
+      {
+        "shard_index": 0,
+        "shards": 1,
+        "settings": {
+          "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+          "split_sha256": "ffcd4ca919971a6d0c9c61418c2a700813fd813c97970a0a8555cb5dce92f0c3",
+          "schema_sha256": "0195a0d76d209edb5cd5e4ac42913b610927e6b721aec3f8f1fdeecb1b1bf035",
+          "draft_system": "You translate questions into SQLite queries. Return exactly one read-only SQL query without Markdown, reasoning, or commentary. Use only the given database schema.",
+          "enable_thinking": false,
+          "decoding": "top_p",
+          "sampling": {
+            "do_sample": true,
+            "temperature": 0.7,
+            "top_p": 0.95,
+            "top_k": 0
+          },
+          "sampling_seed": 202607,
+          "max_new_tokens": 1024,
+          "max_prompt_tokens": 8192,
+          "sqlite": {
+            "timeout_seconds": 30.0,
+            "training_timeout_seconds": 10.0,
+            "preview_rows": 4
+          }
+        }
+      }
+    ]
+  },
+  "validation": {
+    "total": 200,
+    "correct": 82,
+    "shards": [
+      {
+        "shard_index": 0,
+        "shards": 2,
+        "settings": {
+          "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+          "split_sha256": "ea8b1ff26e6493937ad44a57ea4b610685cf69d1fed4177f62f9f47ed0508431",
+          "schema_sha256": "0195a0d76d209edb5cd5e4ac42913b610927e6b721aec3f8f1fdeecb1b1bf035",
+          "draft_system": "You translate questions into SQLite queries. Return exactly one read-only SQL query without Markdown, reasoning, or commentary. Use only the given database schema.",
+          "enable_thinking": false,
+          "decoding": "top_p",
+          "sampling": {
+            "do_sample": true,
+            "temperature": 0.7,
+            "top_p": 0.95,
+            "top_k": 0
+          },
+          "sampling_seed": 202607,
+          "max_new_tokens": 1024,
+          "max_prompt_tokens": 8192,
+          "sqlite": {
+            "timeout_seconds": 30.0,
+            "training_timeout_seconds": 10.0,
+            "preview_rows": 4
+          }
+        }
+      },
+      {
+        "shard_index": 1,
+        "shards": 2,
+        "settings": {
+          "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+          "split_sha256": "ea8b1ff26e6493937ad44a57ea4b610685cf69d1fed4177f62f9f47ed0508431",
+          "schema_sha256": "0195a0d76d209edb5cd5e4ac42913b610927e6b721aec3f8f1fdeecb1b1bf035",
+          "draft_system": "You translate questions into SQLite queries. Return exactly one read-only SQL query without Markdown, reasoning, or commentary. Use only the given database schema.",
+          "enable_thinking": false,
+          "decoding": "top_p",
+          "sampling": {
+            "do_sample": true,
+            "temperature": 0.7,
+            "top_p": 0.95,
+            "top_k": 0
+          },
+          "sampling_seed": 202607,
+          "max_new_tokens": 1024,
+          "max_prompt_tokens": 8192,
+          "sqlite": {
+            "timeout_seconds": 30.0,
+            "training_timeout_seconds": 10.0,
+            "preview_rows": 4
+          }
+        }
+      }
+    ]
+  },
+  "final": {
+    "total": 500,
+    "correct": 20,
+    "shards": [
+      {
+        "shard_index": 0,
+        "shards": 2,
+        "settings": {
+          "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+          "split_sha256": "770f8444e93f138af4de9a999b8dccfe147694879719b6f46ae7dc5e5509ea6a",
+          "schema_sha256": "0195a0d76d209edb5cd5e4ac42913b610927e6b721aec3f8f1fdeecb1b1bf035",
+          "draft_system": "You translate questions into SQLite queries. Return exactly one read-only SQL query without Markdown, reasoning, or commentary. Use only the given database schema.",
+          "enable_thinking": false,
+          "decoding": "top_p",
+          "sampling": {
+            "do_sample": true,
+            "temperature": 0.7,
+            "top_p": 0.95,
+            "top_k": 0
+          },
+          "sampling_seed": 202607,
+          "max_new_tokens": 1024,
+          "max_prompt_tokens": 8192,
+          "sqlite": {
+            "timeout_seconds": 30.0,
+            "training_timeout_seconds": 10.0,
+            "preview_rows": 4
+          }
+        }
+      },
+      {
+        "shard_index": 1,
+        "shards": 2,
+        "settings": {
+          "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+          "split_sha256": "770f8444e93f138af4de9a999b8dccfe147694879719b6f46ae7dc5e5509ea6a",
+          "schema_sha256": "0195a0d76d209edb5cd5e4ac42913b610927e6b721aec3f8f1fdeecb1b1bf035",
+          "draft_system": "You translate questions into SQLite queries. Return exactly one read-only SQL query without Markdown, reasoning, or commentary. Use only the given database schema.",
+          "enable_thinking": false,
+          "decoding": "top_p",
+          "sampling": {
+            "do_sample": true,
+            "temperature": 0.7,
+            "top_p": 0.95,
+            "top_k": 0
+          },
+          "sampling_seed": 202607,
+          "max_new_tokens": 1024,
+          "max_prompt_tokens": 8192,
+          "sqlite": {
+            "timeout_seconds": 30.0,
+            "training_timeout_seconds": 10.0,
+            "preview_rows": 4
+          }
+        }
+      }
+    ]
+  }
+}

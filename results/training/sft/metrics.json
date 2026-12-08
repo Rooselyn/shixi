@@ -1,0 +1,22 @@
+{
+  "train_runtime": 535.3783,
+  "train_samples_per_second": 5.604,
+  "train_steps_per_second": 0.702,
+  "total_flos": 1.0971220442873856e+17,
+  "train_loss": 0.18273746256439133,
+  "epoch": 2.0,
+  "trainable_tensors": 256,
+  "changed_tensors": 256,
+  "l2_change": 5.631196491921861,
+  "max_abs_change": 0.007502220571041107,
+  "global_step": 376,
+  "effective_update": true,
+  "wall_seconds": 546.7508594319224,
+  "gpu_hours": 0.30375047746217915,
+  "peak_gpu_allocated_bytes": 23607593984,
+  "peak_gpu_reserved_bytes": 28779216896,
+  "peak_gpu_reserved_bytes_by_rank": [
+    27638366208,
+    28779216896
+  ]
+}

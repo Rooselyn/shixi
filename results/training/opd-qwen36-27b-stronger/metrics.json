@@ -1,0 +1,33 @@
+{
+  "train_runtime": 3418.1448,
+  "train_samples_per_second": 0.878,
+  "train_steps_per_second": 0.055,
+  "total_flos": 9.940694821340774e+16,
+  "train_loss": 0.2372581785816595,
+  "epoch": 2.0,
+  "trainable_tensors": 256,
+  "changed_tensors": 256,
+  "l2_change": 1.2488069689831913,
+  "max_abs_change": 0.0013107069535180926,
+  "global_step": 188,
+  "effective_update": true,
+  "wall_seconds": 3419.2058612420224,
+  "gpu_hours": 0.9497794059005618,
+  "peak_gpu_allocated_bytes": 23514518528,
+  "peak_gpu_reserved_bytes": 24375197696,
+  "peak_gpu_reserved_bytes_by_rank": [
+    24375197696
+  ],
+  "status": "completed",
+  "trained_sample_count": 3000,
+  "trained_unique_samples": 1500,
+  "supervised_completion_tokens": 63945,
+  "rollout_finish_reasons": {
+    "stop": 3000
+  },
+  "rollout_actions": {
+    "KEEP": 1903,
+    "REWRITE": 1097
+  },
+  "teacher_peak_gpu_reserved_bytes": 62157488128
+}

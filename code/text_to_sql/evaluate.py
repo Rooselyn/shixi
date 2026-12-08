@@ -136,12 +136,9 @@ def evaluation_metrics(records):
     }
 
 
-def evaluate(project, split, variant, output, *, adapter, limit, batch_size, compare_official):
-    import torch
-
-    from .inference import (
-        generate, load_drafts, load_model, load_schemas, load_tokenizer, reference_rows, render_prompt, sampling_options,
-    )
+def evaluate(project, split, variant, output, *, adapter, limit, batch_size, compare_official,
+             batch_token_budget=None, group_by_length=False):
+    from .inference import load_drafts, reference_rows, sampling_options
 
     started = time.monotonic()
     rows = read_jsonl(project.split(split))[:limit]
@@ -157,6 +154,10 @@ def evaluate(project, split, variant, output, *, adapter, limit, batch_size, com
     sampling = sampling_options(project)
     seed = project.config["split"]["seed"]
     if is_revision:
+        import torch
+
+        from .inference import generate, load_model, load_schemas, load_tokenizer, render_prompt
+
         schemas = load_schemas(project)
         tokenizer = load_tokenizer(project)
         model = load_model(project, adapter)
@@ -174,6 +175,7 @@ def evaluate(project, split, variant, output, *, adapter, limit, batch_size, com
                 model, tokenizer, prompts, max_new_tokens=settings["revision_max_new_tokens"],
                 max_prompt_tokens=settings["max_prompt_tokens"],
                 sampling=sampling,
+                batch_token_budget=batch_token_budget, group_by_length=group_by_length,
             )
         else:
             revisions = [{
@@ -223,6 +225,10 @@ def evaluate(project, split, variant, output, *, adapter, limit, batch_size, com
         "adapter_sha256": sha256_file(Path(adapter) / "adapter_model.safetensors") if adapter else None,
         "revision_system": REVISION_SYSTEM if is_revision else None,
         "max_new_tokens": settings["revision_max_new_tokens"] if is_revision else None,
+        "batch_size": batch_size if is_revision else None,
+        "batch_token_budget": (batch_token_budget or settings["max_prompt_tokens"]) if is_revision else None,
+        "group_by_length": group_by_length if is_revision else None,
+        "peak_gpu_reserved_bytes": torch.cuda.max_memory_reserved(model.device) if is_revision else None,
         "draft_decoding": "top_p", "decoding": "top_p" if is_revision else None,
         "sampling": sampling if is_revision else None, "sampling_seed": seed,
         "enable_thinking": False,

@@ -1,0 +1,64 @@
+{
+  "execution_accuracy": {
+    "numerator": 747,
+    "denominator": 1534,
+    "rate": 0.4869621903520209
+  },
+  "repair_rate": {
+    "numerator": 159,
+    "denominator": 933,
+    "rate": 0.17041800643086816
+  },
+  "executable_wrong_repair_rate": {
+    "numerator": 79,
+    "denominator": 632,
+    "rate": 0.125
+  },
+  "regression_rate": {
+    "numerator": 13,
+    "denominator": 601,
+    "rate": 0.021630615640599003
+  },
+  "actions": {
+    "REWRITE": 769,
+    "KEEP": 765
+  },
+  "final_execution_status": {
+    "error": 154,
+    "ok": 1379,
+    "timeout": 1
+  },
+  "draft_generated_tokens": 100624,
+  "revision_generated_tokens": 56284,
+  "draft_truncated": 2,
+  "revision_truncated": 0,
+  "draft_generation_seconds": 102.9212176157145,
+  "revision_generation_seconds": 96.06794611597246,
+  "draft_execution_seconds": 167.4961220950354,
+  "rewrite_execution_seconds": 109.82544935774058,
+  "official_execution_accuracy": {
+    "numerator": 747,
+    "denominator": 1534,
+    "rate": 0.4869621903520209
+  },
+  "by_difficulty": {
+    "simple": {
+      "numerator": 514,
+      "denominator": 860,
+      "rate": 0.5976744186046512
+    },
+    "moderate": {
+      "numerator": 179,
+      "denominator": 443,
+      "rate": 0.4040632054176072
+    },
+    "challenging": {
+      "numerator": 54,
+      "denominator": 231,
+      "rate": 0.23376623376623376
+    }
+  },
+  "reference_timeout_question_ids_count": 3,
+  "local_official_disagreement_ids_count": 0,
+  "adapter_sha256": "39b1fb6e1ddc6035e57db96a8e90250e25a6b25a1eee69183b7693516e055590"
+}

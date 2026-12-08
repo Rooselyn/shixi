@@ -1,0 +1,12 @@
+{
+  "attempted": 1500,
+  "optimized_groups": 511,
+  "step_count": 64,
+  "optimized_groups_after_retries": 266,
+  "group_statuses": {
+    "selected": 511,
+    "zero_variance": 889,
+    "truncated": 100
+  },
+  "adapter_sha256": "623a73d0cad51f4eb107953da147ddd571a4519c1c615c5e623531a0f6c03c20"
+}

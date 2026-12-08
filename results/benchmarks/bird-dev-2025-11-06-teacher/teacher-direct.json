@@ -1,0 +1,48 @@
+{
+  "execution_accuracy": {
+    "numerator": 907,
+    "denominator": 1534,
+    "rate": 0.5912646675358539
+  },
+  "actions": {
+    "DRAFT": 1534
+  },
+  "final_execution_status": {
+    "ok": 1493,
+    "error": 37,
+    "truncated": 1,
+    "timeout": 3
+  },
+  "draft_generated_tokens": 103546,
+  "revision_generated_tokens": 0,
+  "draft_truncated": 1,
+  "revision_truncated": 0,
+  "draft_generation_seconds": 438.20764084207354,
+  "revision_generation_seconds": 0.0,
+  "draft_execution_seconds": 221.1908382216934,
+  "rewrite_execution_seconds": 0.0,
+  "official_execution_accuracy": {
+    "numerator": 907,
+    "denominator": 1534,
+    "rate": 0.5912646675358539
+  },
+  "by_difficulty": {
+    "simple": {
+      "numerator": 601,
+      "denominator": 860,
+      "rate": 0.6988372093023256
+    },
+    "moderate": {
+      "numerator": 237,
+      "denominator": 443,
+      "rate": 0.5349887133182845
+    },
+    "challenging": {
+      "numerator": 69,
+      "denominator": 231,
+      "rate": 0.2987012987012987
+    }
+  },
+  "reference_timeout_question_ids_count": 3,
+  "local_official_disagreement_ids_count": 0
+}
